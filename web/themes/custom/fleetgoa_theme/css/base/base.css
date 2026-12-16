@@ -1,0 +1,54 @@
+/**
+ * FleetGoa base styles: tokens, type, layout and the accessibility basics.
+ * System fonts only, no web fonts, to keep the first paint fast on phones.
+ */
+:root {
+  --ink: #1d1b19;
+  --ink-soft: #57524b;          /* 7.3:1 on --paper */
+  --paper: #fbf8f3;
+  --card: #ffffff;
+  --line: #e7e0d5;
+  --accent: #8a5a12;            /* 5.9:1 on --paper, AA for text */
+  --accent-strong: #6b4409;
+  --focus: #1a5fb4;
+  --radius: 12px;
+  --gap: clamp(1rem, 3vw, 2rem);
+  --measure: 68ch;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+html { color: var(--ink); background: var(--paper); font: 400 1.0625rem/1.6 var(--sans); -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); margin: 0 0 .5em; }
+h2 { font-size: clamp(1.4rem, 3.5vw, 1.8rem); margin: 1.6em 0 .5em; }
+p, li { max-width: var(--measure); }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--accent); text-underline-offset: .18em; }
+a:hover { color: var(--accent-strong); }
+
+/* One clear focus style everywhere, only for keyboard users. */
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+
+.layout-container { max-width: 72rem; margin: 0 auto; padding: 0 var(--gap); }
+
+/* Tap targets of at least 44px for buttons and form controls. */
+button, .button, input[type="submit"], input:not([type="hidden"]), select, textarea {
+  font: inherit; min-height: 44px; box-sizing: border-box;
+}
+input:not([type="submit"]):not([type="checkbox"]):not([type="radio"]), select, textarea {
+  width: 100%; padding: .55rem .75rem; border: 1px solid #8f877b; border-radius: 8px; background: var(--card); color: var(--ink);
+}
+.button, input[type="submit"], button.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+  padding: .6rem 1.3rem; border: 0; border-radius: 999px; background: var(--ink); color: #fff;
+  font-weight: 600; text-decoration: none; cursor: pointer;
+}
+.button:hover, input[type="submit"]:hover { background: var(--accent-strong); color: #fff; }
+
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
