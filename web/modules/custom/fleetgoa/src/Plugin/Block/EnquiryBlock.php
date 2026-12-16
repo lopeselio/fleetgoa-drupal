@@ -28,7 +28,7 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 )]
 final class EnquiryBlock extends BlockBase implements ContainerFactoryPluginInterface {
 
-  public function __construct(array $configuration, $plugin_id, $plugin_definition, private readonly FormBuilderInterface $formBuilder) {
+  public function __construct(array $configuration, $plugin_id, $plugin_definition, protected readonly FormBuilderInterface $formBuilder) {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
   }
 

@@ -29,11 +29,11 @@ final class EnquiryForm extends FormBase {
   public const FLOOD_EVENT = 'fleetgoa.enquiry';
 
   public function __construct(
-    private readonly EntityTypeManagerInterface $entityTypeManager,
-    private readonly FloodInterface $flood,
-    private readonly TimeInterface $time,
+    protected readonly EntityTypeManagerInterface $entityTypeManager,
+    protected readonly FloodInterface $flood,
+    protected readonly TimeInterface $time,
     #[Autowire(service: 'logger.channel.fleetgoa')]
-    private readonly LoggerInterface $logger,
+    protected readonly LoggerInterface $logger,
   ) {}
 
   /**
