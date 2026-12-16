@@ -1,0 +1,30 @@
+uuid: afba5252-2174-4b4e-bdf4-6b3ea3063884
+langcode: en
+status: true
+dependencies:
+  module:
+    - fleetgoa
+    - node
+  theme:
+    - fleetgoa_theme
+id: fleetgoa_theme_enquiry
+theme: fleetgoa_theme
+region: sidebar_first
+weight: 0
+provider: null
+plugin: fleetgoa_enquiry
+settings:
+  id: fleetgoa_enquiry
+  label: 'Ask about this car'
+  label_display: '0'
+  provider: fleetgoa
+  context_mapping:
+    node: '@node.node_route_context:node'
+visibility:
+  'entity_bundle:node':
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: '@node.node_route_context:node'
+    bundles:
+      car: car
