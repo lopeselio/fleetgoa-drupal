@@ -1,7 +1,6 @@
 name: FleetGoa
 type: theme
 'base theme': false
-version: 1.0.0
 libraries:
   - fleetgoa_theme/base
   - fleetgoa_theme/messages
