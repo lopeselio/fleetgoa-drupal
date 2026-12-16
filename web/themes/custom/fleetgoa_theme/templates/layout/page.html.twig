@@ -22,10 +22,10 @@
     </div>
   {% endif %}
 
+  <a id="main-content" tabindex="-1"></a>
   <main class="layout-container site-main{{ page.sidebar_first ? ' site-main--with-sidebar' }}" role="main">
-    <a id="main-content" tabindex="-1"></a>
-    {{ page.help }}
     <div class="site-main__content">
+      {{ page.help }}
       {{ page.content }}
     </div>
     {% if page.sidebar_first %}
