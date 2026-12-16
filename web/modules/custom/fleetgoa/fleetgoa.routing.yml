@@ -1,0 +1,9 @@
+fleetgoa.health:
+  path: '/health'
+  defaults:
+    _controller: '\Drupal\fleetgoa\Controller\HealthController'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
