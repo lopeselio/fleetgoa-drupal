@@ -1,0 +1,22 @@
+uuid: 06dbcb90-e8e3-448b-aa47-d2446015ca38
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.car
+id: node.car.promote
+field_name: promote
+entity_type: node
+bundle: car
+label: Promoted
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean
