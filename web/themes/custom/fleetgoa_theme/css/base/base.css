@@ -31,7 +31,7 @@ a:hover { color: var(--accent-strong); }
 /* One clear focus style everywhere, only for keyboard users. */
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
 
-.layout-container { max-width: 72rem; margin: 0 auto; padding: 0 var(--gap); }
+.layout-container { width: 100%; box-sizing: border-box; max-width: 72rem; margin: 0 auto; padding: 0 var(--gap); }
 
 /* Tap targets of at least 44px for buttons and form controls. */
 button, .button, input[type="submit"], input:not([type="hidden"]), select, textarea {
