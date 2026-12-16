@@ -1,0 +1,33 @@
+uuid: 2b9b883d-0f74-47ea-924a-8dda2cf330b0
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_occasions
+field_name: field_occasions
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: wedding
+      label: Wedding
+    -
+      value: reception
+      label: Reception
+    -
+      value: photoshoot
+      label: 'Pre-wedding photoshoot'
+    -
+      value: airport
+      label: 'Airport transfer'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

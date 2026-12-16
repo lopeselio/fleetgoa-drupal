@@ -1,0 +1,46 @@
+uuid: 0b44868f-3401-4d7e-b04e-4ef2cff2c695
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.car.field_daily_rate
+    - field.field.node.car.field_description
+    - field.field.node.car.field_occasions
+    - field.field.node.car.field_photo
+    - field.field.node.car.field_seats
+    - image.style.medium
+    - node.type.car
+  module:
+    - image
+    - user
+id: node.car.teaser
+targetEntityType: node
+bundle: car
+mode: teaser
+content:
+  field_daily_rate:
+    type: number_integer
+    label: inline
+    settings:
+      thousand_separator: ','
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_photo:
+    type: image
+    label: hidden
+    settings:
+      image_link: content
+      image_style: medium
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: -10
+    region: content
+hidden:
+  field_description: true
+  field_occasions: true
+  field_seats: true
+  links: true

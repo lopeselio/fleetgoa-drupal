@@ -1,0 +1,21 @@
+uuid: f0b75770-a005-40d8-ac10-1ee5434d643c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_occasions
+    - node.type.car
+  module:
+    - options
+id: node.car.field_occasions
+field_name: field_occasions
+entity_type: node
+bundle: car
+label: Occasions
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

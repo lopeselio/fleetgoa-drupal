@@ -1,0 +1,71 @@
+uuid: 9e294da4-3b0d-4f5c-9642-adfef81585b4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.car.field_daily_rate
+    - field.field.node.car.field_description
+    - field.field.node.car.field_occasions
+    - field.field.node.car.field_photo
+    - field.field.node.car.field_seats
+    - image.style.wide
+    - node.type.car
+  module:
+    - image
+    - options
+    - text
+    - user
+id: node.car.default
+targetEntityType: node
+bundle: car
+mode: default
+content:
+  field_daily_rate:
+    type: number_integer
+    label: inline
+    settings:
+      thousand_separator: ','
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_occasions:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_photo:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: wide
+      image_loading:
+        attribute: eager
+    third_party_settings: {  }
+    weight: -10
+    region: content
+  field_seats:
+    type: number_integer
+    label: inline
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden: {  }

@@ -1,0 +1,23 @@
+uuid: 8de50b3a-293e-48bc-a00d-a75801be7adc
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_daily_rate
+    - node.type.car
+id: node.car.field_daily_rate
+field_name: field_daily_rate
+entity_type: node
+bundle: car
+label: 'Daily rate (₹)'
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ' ₹'
+field_type: integer

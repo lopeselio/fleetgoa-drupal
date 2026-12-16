@@ -1,0 +1,11 @@
+uuid: a1b615a9-1124-4402-bb26-33ed2484fbc3
+langcode: en
+status: true
+dependencies: {  }
+name: Car
+type: car
+description: 'A car in the fleet, with its daily rate and the occasions it is booked for.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false
