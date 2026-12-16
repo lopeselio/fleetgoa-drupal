@@ -5,5 +5,3 @@ parameters:
   paths:
     - web/modules/custom
     - web/themes/custom
-  drupal:
-    drupal_root: web
