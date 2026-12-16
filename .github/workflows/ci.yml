@@ -43,7 +43,8 @@ jobs:
       - run: composer install --no-interaction --no-progress
       - run: mkdir -p web/sites/simpletest/browser_output
       - name: Serve Drupal for the functional tests
-        run: php -S 127.0.0.1:8080 -t web web/.ht.router.php > /tmp/server.log 2>&1 &
+        # From web/, so the relative SQLite path in SIMPLETEST_DB resolves the same for PHPUnit and the server.
+        run: cd web && php -S 127.0.0.1:8080 .ht.router.php > /tmp/server.log 2>&1 &
       - name: Kernel tests
         run: vendor/bin/phpunit --testsuite kernel
       - name: Functional tests
