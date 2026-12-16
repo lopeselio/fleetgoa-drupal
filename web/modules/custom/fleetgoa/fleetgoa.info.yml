@@ -1,0 +1,10 @@
+name: FleetGoa
+type: module
+description: 'Car enquiries, structured data, a health check and an enquiries report for the FleetGoa site.'
+package: FleetGoa
+core_version_requirement: ^11.2
+dependencies:
+  - drupal:node
+  - drupal:options
+  - drupal:datetime
+  - drupal:telephone

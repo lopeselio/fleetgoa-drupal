@@ -1,0 +1,6 @@
+entity.fleetgoa_enquiry.collection:
+  title: Enquiries
+  description: 'Leads sent from car pages.'
+  route_name: entity.fleetgoa_enquiry.collection
+  parent: system.admin_content
+  weight: 5

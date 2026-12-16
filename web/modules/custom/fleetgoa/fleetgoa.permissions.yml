@@ -1,0 +1,4 @@
+administer fleetgoa enquiries:
+  title: 'Manage enquiries'
+  description: 'See, update and delete enquiries sent from car pages.'
+  restrict access: true
