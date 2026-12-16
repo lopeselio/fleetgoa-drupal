@@ -944,6 +944,11 @@ $settings['config_sync_directory'] = $app_root_parent . '/config/sync';
 $settings['file_private_path'] = $app_root_parent . '/private/files';
 $settings['trusted_host_patterns'] = array_filter(array_map('trim', explode(',', getenv('TRUSTED_HOSTS') ?: '^localhost$,^127\.0\.0\.1$')));
 
+// Shared key the booking site sends with each enquiry (X-FleetGoa-Key). The
+// enquiries API answers 503 until it is set. Generate one with:
+// php -r 'echo bin2hex(random_bytes(32)), "\n";'
+$settings['fleetgoa_api_key'] = getenv('FLEETGOA_API_KEY') ?: '';
+
 // Local overrides (development services, debugging), never committed.
 if (file_exists($app_root . '/' . $site_path . '/settings.local.php')) {
   include $app_root . '/' . $site_path . '/settings.local.php';
