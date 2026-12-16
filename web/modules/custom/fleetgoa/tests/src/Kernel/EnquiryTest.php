@@ -21,8 +21,17 @@ final class EnquiryTest extends KernelTestBase {
   use CarTypeTrait;
   use UserCreationTrait;
 
-  protected static $modules = ['system', 'user', 'node', 'field', 'text', 'filter', 'file', 'image', 'options', 'datetime', 'telephone', 'fleetgoa'];
+  /**
+   * {@inheritdoc}
+   */
+  protected static $modules = [
+    'system', 'user', 'node', 'field', 'text', 'filter', 'file', 'image',
+    'options', 'datetime', 'telephone', 'fleetgoa',
+  ];
 
+  /**
+   * {@inheritdoc}
+   */
   protected function setUp(): void {
     parent::setUp();
     $this->installEntitySchema('user');
@@ -34,6 +43,9 @@ final class EnquiryTest extends KernelTestBase {
     $this->createCarType();
   }
 
+  /**
+   * Creates and saves an enquiry, with overridable values.
+   */
   private function enquiry(array $values = []) {
     $enquiry = $this->container->get('entity_type.manager')->getStorage('fleetgoa_enquiry')->create($values + [
       'name' => 'Asha',
@@ -43,10 +55,16 @@ final class EnquiryTest extends KernelTestBase {
     return $enquiry;
   }
 
+  /**
+   * Tests that new enquiry starts as new.
+   */
   public function testNewEnquiryStartsAsNew(): void {
     $this->assertSame('new', $this->enquiry()->get('status')->value);
   }
 
+  /**
+   * Tests that owner is emailed at the configured address.
+   */
   public function testOwnerIsEmailedAtTheConfiguredAddress(): void {
     $this->config('fleetgoa.settings')->set('notify_email', 'bookings@example.com')->save();
     $car = $this->createCar();
@@ -60,11 +78,17 @@ final class EnquiryTest extends KernelTestBase {
     $this->assertMailString('body', 'instagram', 1);
   }
 
+  /**
+   * Tests that site address is used when none is configured.
+   */
   public function testSiteAddressIsUsedWhenNoneIsConfigured(): void {
     $this->enquiry();
     $this->assertSame('site@example.com', $this->getMails()[0]['to']);
   }
 
+  /**
+   * Tests that report counts bookings per car.
+   */
   public function testReportCountsBookingsPerCar(): void {
     $this->setUpCurrentUser([], ['administer fleetgoa enquiries']);
     $rolls = $this->createCar(['title' => 'Rolls-Royce']);

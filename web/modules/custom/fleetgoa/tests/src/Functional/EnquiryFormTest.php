@@ -18,12 +18,24 @@ final class EnquiryFormTest extends BrowserTestBase {
 
   use CarTypeTrait;
 
+  /**
+   * {@inheritdoc}
+   */
   protected static $modules = ['block', 'node', 'image', 'options', 'datetime', 'telephone', 'fleetgoa'];
 
+  /**
+   * {@inheritdoc}
+   */
   protected $defaultTheme = 'stark';
 
+  /**
+   * The car the visitor asks about.
+   */
   private NodeInterface $car;
 
+  /**
+   * {@inheritdoc}
+   */
   protected function setUp(): void {
     parent::setUp();
     $this->createCarType();
@@ -34,18 +46,27 @@ final class EnquiryFormTest extends BrowserTestBase {
     ]);
   }
 
+  /**
+   * Loads every saved enquiry, skipping the static cache.
+   */
   private function enquiries(): array {
     $storage = $this->container->get('entity_type.manager')->getStorage('fleetgoa_enquiry');
     $storage->resetCache();
     return $storage->loadMultiple();
   }
 
+  /**
+   * Opens the car page and submits the enquiry form.
+   */
   private function send(array $edit = [], array $query = []): void {
     $this->drupalGet($this->car->toUrl(), ['query' => $query]);
     $this->submitForm($edit + ['name' => 'Asha', 'phone' => '+91 98765 43210'], 'Ask about the Jaguar XF');
   }
 
-  public function testVisitorCanAskAboutACar(): void {
+  /**
+   * Tests that visitor can ask about a car.
+   */
+  public function testVisitorCanAskAboutCar(): void {
     $this->send(['event_date' => date('Y-m-d', strtotime('+30 days')), 'message' => 'Arrival at 4pm'], ['utm_source' => 'instagram']);
 
     $this->assertSession()->pageTextContains('Thanks, Asha. We have your enquiry');
@@ -57,24 +78,36 @@ final class EnquiryFormTest extends BrowserTestBase {
     $this->assertSame('Arrival at 4pm', $enquiry->get('message')->value);
   }
 
+  /**
+   * Tests that short phone number is rejected.
+   */
   public function testShortPhoneNumberIsRejected(): void {
     $this->send(['phone' => '12345']);
     $this->assertSession()->pageTextContains('Enter a phone number with 10 to 15 digits');
     $this->assertEmpty($this->enquiries());
   }
 
+  /**
+   * Tests that past date is rejected.
+   */
   public function testPastDateIsRejected(): void {
     $this->send(['event_date' => '2020-01-01']);
     $this->assertSession()->pageTextContains('Choose today or a date in the future.');
     $this->assertEmpty($this->enquiries());
   }
 
+  /**
+   * Tests that honeypot stops bots.
+   */
   public function testHoneypotStopsBots(): void {
     $this->send(['website' => 'https://spam.example']);
     $this->assertSession()->pageTextContains('Sorry, we could not send that.');
     $this->assertEmpty($this->enquiries());
   }
 
+  /**
+   * Tests that one visitor is limited per hour.
+   */
   public function testOneVisitorIsLimitedPerHour(): void {
     for ($i = 0; $i < EnquiryForm::FLOOD_LIMIT; $i++) {
       $this->send();
@@ -84,6 +117,9 @@ final class EnquiryFormTest extends BrowserTestBase {
     $this->assertCount(EnquiryForm::FLOOD_LIMIT, $this->enquiries());
   }
 
+  /**
+   * Tests that form shows on car pages only.
+   */
   public function testFormShowsOnCarPagesOnly(): void {
     $this->drupalCreateContentType(['type' => 'page']);
     $page = $this->drupalCreateNode(['type' => 'page', 'title' => 'About us']);
@@ -94,6 +130,9 @@ final class EnquiryFormTest extends BrowserTestBase {
     $this->assertSession()->pageTextContains('Ask about this car');
   }
 
+  /**
+   * Tests that car page carries structured data.
+   */
   public function testCarPageCarriesStructuredData(): void {
     $this->drupalGet($this->car->toUrl());
     $json = $this->assertSession()->elementExists('css', 'script[type="application/ld+json"]')->getHtml();
@@ -102,6 +141,9 @@ final class EnquiryFormTest extends BrowserTestBase {
     $this->assertSame('DAY', $data['offers']['priceSpecification']['unitCode']);
   }
 
+  /**
+   * Tests that report is for staff only.
+   */
   public function testReportIsForStaffOnly(): void {
     $this->drupalGet('/admin/reports/enquiries');
     $this->assertSession()->statusCodeEquals(403);

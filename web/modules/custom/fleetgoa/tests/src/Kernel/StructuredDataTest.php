@@ -17,8 +17,17 @@ final class StructuredDataTest extends KernelTestBase {
 
   use CarTypeTrait;
 
-  protected static $modules = ['system', 'user', 'node', 'field', 'text', 'filter', 'file', 'image', 'options', 'datetime', 'telephone', 'fleetgoa'];
+  /**
+   * {@inheritdoc}
+   */
+  protected static $modules = [
+    'system', 'user', 'node', 'field', 'text', 'filter', 'file', 'image',
+    'options', 'datetime', 'telephone', 'fleetgoa',
+  ];
 
+  /**
+   * {@inheritdoc}
+   */
   protected function setUp(): void {
     parent::setUp();
     $this->installEntitySchema('user');
@@ -28,8 +37,13 @@ final class StructuredDataTest extends KernelTestBase {
     $this->createCarType();
   }
 
-  public function testCarIsAProductPricedPerDay(): void {
-    $car = $this->createCar(['field_description' => ['value' => '<p>A <b>dark red</b> saloon.</p>', 'format' => 'plain_text']]);
+  /**
+   * Tests that car is a product priced per day.
+   */
+  public function testCarIsProductPricedPerDay(): void {
+    $car = $this->createCar([
+      'field_description' => ['value' => '<p>A <b>dark red</b> saloon.</p>', 'format' => 'plain_text'],
+    ]);
     $data = $this->container->get(StructuredData::class)->forCar($car);
 
     $this->assertSame('Product', $data['@type']);
@@ -42,11 +56,17 @@ final class StructuredDataTest extends KernelTestBase {
     $this->assertArrayNotHasKey('image', $data, 'No image is claimed when the car has no photo.');
   }
 
+  /**
+   * Tests that unpublished car is out of stock.
+   */
   public function testUnpublishedCarIsOutOfStock(): void {
     $data = $this->container->get(StructuredData::class)->forCar($this->createCar(['status' => 0]));
     $this->assertSame('https://schema.org/OutOfStock', $data['offers']['availability']);
   }
 
+  /**
+   * Tests that car without rate has no offer.
+   */
   public function testCarWithoutRateHasNoOffer(): void {
     $data = $this->container->get(StructuredData::class)->forCar($this->createCar(['field_daily_rate' => NULL]));
     $this->assertArrayNotHasKey('offers', $data);

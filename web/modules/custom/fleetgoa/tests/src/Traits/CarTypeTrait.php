@@ -15,6 +15,9 @@ use Drupal\node\NodeInterface;
  */
 trait CarTypeTrait {
 
+  /**
+   * Creates and saves a published car, with overridable values.
+   */
   protected function createCarType(): void {
     NodeType::create(['type' => 'car', 'name' => 'Car'])->save();
     foreach ([
@@ -29,6 +32,9 @@ trait CarTypeTrait {
     FieldConfig::create(['field_name' => 'field_photo', 'entity_type' => 'node', 'bundle' => 'car', 'label' => 'Photo'])->save();
   }
 
+  /**
+   * Creates and saves a published car, with overridable values.
+   */
   protected function createCar(array $values = []): NodeInterface {
     $car = Node::create($values + [
       'type' => 'car',
