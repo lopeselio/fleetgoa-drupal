@@ -8,8 +8,8 @@
 .car__price { font-family: var(--serif); font-size: 1.6rem; font-weight: 600; }
 @media (min-width: 60rem) { .car__cta { display: none; } }
 
-/* Cards: the fleet list (front page) lays these out as a grid. */
-.view-frontpage .view-content { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+/* Cards: the fleet list (home page) lays these out as a grid. */
+.view-fleet .view-content { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
 .car-card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: box-shadow .2s, transform .2s; }
 .car-card:hover, .car-card:focus-within { box-shadow: 0 8px 24px rgb(0 0 0 / .08); transform: translateY(-2px); }
 .car-card__media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
