@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\fleetgoa\Form;
 
+use Drupal\fleetgoa\EnquiryRules;
 use Drupal\Component\Datetime\TimeInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Flood\FloodInterface;
@@ -124,17 +125,13 @@ final class EnquiryForm extends FormBase {
       return;
     }
 
-    $digits = preg_replace('/\D+/', '', (string) $form_state->getValue('phone'));
-    if (strlen($digits) < 10 || strlen($digits) > 15) {
+    if (!EnquiryRules::phoneIsValid((string) $form_state->getValue('phone'))) {
       $form_state->setErrorByName('phone', $this->t('Enter a phone number with 10 to 15 digits, for example +91 98765 43210.'));
     }
 
     $date = (string) $form_state->getValue('event_date');
-    if ($date !== '') {
-      $today = date('Y-m-d', $this->time->getRequestTime());
-      if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date) || $date < $today) {
-        $form_state->setErrorByName('event_date', $this->t('Choose today or a date in the future.'));
-      }
+    if ($date !== '' && !EnquiryRules::dateIsValid($date, $this->time->getRequestTime())) {
+      $form_state->setErrorByName('event_date', $this->t('Choose today or a date in the future.'));
     }
   }
 
