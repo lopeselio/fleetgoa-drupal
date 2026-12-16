@@ -24,3 +24,4 @@
 .site-footer__small { margin: 0; }
 
 .skip-link:focus { position: static !important; width: auto; height: auto; clip: auto; display: inline-block; padding: .5rem 1rem; background: var(--focus); color: #fff; }
+.site-header a.is-active { color: #fff; text-decoration: underline; text-underline-offset: .35em; }
