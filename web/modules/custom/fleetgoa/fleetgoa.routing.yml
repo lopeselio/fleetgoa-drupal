@@ -7,3 +7,11 @@ fleetgoa.health:
     _access: 'TRUE'
   options:
     no_cache: TRUE
+
+fleetgoa.enquiry_report:
+  path: '/admin/reports/enquiries'
+  defaults:
+    _controller: '\Drupal\fleetgoa\Controller\EnquiryReportController'
+    _title: 'Enquiries and bookings'
+  requirements:
+    _permission: 'administer fleetgoa enquiries'

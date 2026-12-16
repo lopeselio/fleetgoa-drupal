@@ -4,3 +4,9 @@ entity.fleetgoa_enquiry.collection:
   route_name: entity.fleetgoa_enquiry.collection
   parent: system.admin_content
   weight: 5
+
+fleetgoa.enquiry_report:
+  title: 'Enquiries and bookings'
+  description: 'Which cars and traffic sources turn enquiries into bookings.'
+  route_name: fleetgoa.enquiry_report
+  parent: system.admin_reports
