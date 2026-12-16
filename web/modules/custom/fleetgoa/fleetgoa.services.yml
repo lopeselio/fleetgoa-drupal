@@ -1,0 +1,4 @@
+services:
+  logger.channel.fleetgoa:
+    parent: logger.channel_base
+    arguments: ['fleetgoa']
