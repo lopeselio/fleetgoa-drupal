@@ -24,6 +24,7 @@ trait CarTypeTrait {
       'field_daily_rate' => 'integer',
       'field_seats' => 'integer',
       'field_description' => 'text_long',
+      'field_booking_slug' => 'string',
     ] as $name => $type) {
       FieldStorageConfig::create(['field_name' => $name, 'entity_type' => 'node', 'type' => $type])->save();
       FieldConfig::create(['field_name' => $name, 'entity_type' => 'node', 'bundle' => 'car', 'label' => $name])->save();
