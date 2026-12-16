@@ -1,5 +1,7 @@
 # FleetGoa on Drupal
 
+[![CI](https://github.com/lopeselio/fleetgoa-drupal/actions/workflows/ci.yml/badge.svg)](https://github.com/lopeselio/fleetgoa-drupal/actions/workflows/ci.yml)
+
 A booking enquiry site for chauffeur-driven wedding cars in Goa, built on Drupal 11. Families browse the fleet, open a car,
 and ask about it; the owner gets an email and works each enquiry through to a booking, and a report shows which cars and
 traffic sources turn enquiries into bookings.
