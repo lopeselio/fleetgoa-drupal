@@ -1,0 +1,10 @@
+uuid: 72aa766a-3aaa-4474-8fe1-51c74db2f2b5
+langcode: en
+status: true
+dependencies: {  }
+id: node__car
+label: 'Content: Car'
+tags:
+  title: '[node:title] for weddings in Goa | [site:name]'
+  description: '[node:title] with a chauffeur, from ₹[node:field_daily_rate:value] a day. [node:field_description:value]'
+  canonical_url: '[node:url]'
