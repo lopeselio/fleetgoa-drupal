@@ -8,8 +8,8 @@ _core:
   default_config_hash: CaTkocqIGci5JCxUVHC6mwT3he3MSfhVvucVivgebdI
 id: fleetgoa_theme_page_title
 theme: fleetgoa_theme
-region: header
-weight: -30
+region: content
+weight: -20
 provider: null
 plugin: page_title_block
 settings:

@@ -8,8 +8,8 @@ _core:
   default_config_hash: KxeVrufbNdEHyWTX59ecZS4IKqRyAZHDmElZrPbUMmo
 id: fleetgoa_theme_primary_local_tasks
 theme: fleetgoa_theme
-region: header
-weight: 0
+region: content
+weight: -19
 provider: null
 plugin: local_tasks_block
 settings:
