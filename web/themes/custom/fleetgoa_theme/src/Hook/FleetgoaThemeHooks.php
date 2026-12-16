@@ -8,13 +8,12 @@ use Drupal\Core\Hook\Attribute\Hook;
  * Hook implementations for fleetgoa_theme.
  */
 class FleetgoaThemeHooks {
-  /**
-   * @file
-   * Functions to support theming.
-   */
 
   /**
    * Implements hook_preprocess_image_widget().
+   *
+   * @param array<string, mixed> $variables
+   *   The template variables.
    */
   #[Hook('preprocess_image_widget')]
   public function preprocessImageWidget(array &$variables): void {
