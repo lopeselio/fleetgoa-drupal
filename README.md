@@ -7,7 +7,8 @@ and ask about it; the owner gets an email and works each enquiry through to a bo
 traffic sources turn enquiries into bookings.
 
 It is the Drupal version of FleetGoa, a Next.js booking site I built for
-rental firms in Goa, rebuilt to show the same product as a content-managed site.
+rental firms in Goa, rebuilt to show the same product as a content-managed site. The two can also run together, with
+Drupal headless behind the booking site: see [Working with the booking site](#working-with-the-booking-site).
 
 ![The fleet on the home page](docs/home.png)
 
@@ -33,13 +34,15 @@ The custom module is `web/modules/custom/fleetgoa`. It uses Drupal 11's attribut
 ```bash
 vendor/bin/phpcs                       # Drupal and DrupalPractice coding standards
 vendor/bin/phpstan analyse             # PHPStan level 6 with phpstan-drupal
+vendor/bin/phpunit --testsuite unit    # the phone and date rules
 vendor/bin/phpunit --testsuite kernel  # entity, email, report and JSON-LD
-vendor/bin/phpunit --testsuite functional   # the form in a browser, /health (serve the site first, see below)
+vendor/bin/phpunit --testsuite functional   # forms, APIs and pages over HTTP (serve the site first, see below)
 ```
 
-17 tests: kernel tests for the enquiry entity, the owner's email, the bookings report and the structured data; browser
-tests for sending an enquiry, each validation rule, the honeypot, the hourly limit, the form appearing only on car pages,
-the JSON-LD in the page head, report access and `/health`.
+33 tests: unit tests for the rules every enquiry is held to; kernel tests for the enquiry entity, the owner's email,
+the bookings report and the structured data; browser tests for sending an enquiry, each validation rule, the honeypot,
+the hourly limit, the form appearing only on car pages, the JSON-LD in the page head, report access, `/health`, the
+enquiries API (key, validation, car matching) and the JSON:API allowlist.
 
 [CI](.github/workflows/ci.yml) runs all of them on every push, plus `composer audit`, and installs a fresh site from
 the exported configuration to check that it matches and serves a healthy home page.
@@ -64,6 +67,32 @@ so the sitemap and emailed links use it.
 Changes to configuration go through the usual loop: change it in the admin, `drush config:export`, commit
 `config/sync`, and `drush deploy` on the next environment.
 
+## Working with the booking site
+
+The [Next.js booking site](https://wedding-alpha-sepia.vercel.app) can use this site headless, for car copy and leads.
+Each car has a **Booking site slug** field holding the slug of the same car there, which links the two.
+
+- **Car copy, read through JSON:API.** JSON:API is on and read-only, and limited to cars and their photo files and to
+  the fields the booking site reads (`src/EventSubscriber/JsonApiAllowlist.php`); users, enquiries and configuration
+  are not published. The booking site asks for `/jsonapi/node/car?filter[field_booking_slug]=<slug>` and shows the
+  description edited here, caching it for five minutes.
+- **Leads, sent to `POST /api/fleetgoa/enquiries`.** The booking site sends every enquiry it saves, as JSON, with the
+  shared key in an `X-FleetGoa-Key` header (`src/Controller/EnquiryApiController.php`). The lead passes the same rules
+  as the form here (`src/EnquiryRules.php`) and the entity's own validation, is linked to the car by its slug, and is
+  recorded with the source `booking-site`, so the owner works every lead in one list, gets the same email, and the
+  bookings report shows how leads from the booking site convert. Answers: `201` with the new ID, `401` for a wrong
+  key, `422` with a message per field, `503` until a key is set.
+
+Set `FLEETGOA_API_KEY` here, and the same value as `DRUPAL_API_KEY` on the booking site, with `DRUPAL_URL` pointing
+here. Generate a key with `php -r 'echo bin2hex(random_bytes(32)), "\n";'`. The seeded S-Class and 7 Series are
+already linked to the booking site's demo fleet.
+
+```bash
+curl -X POST http://127.0.0.1:8888/api/fleetgoa/enquiries \
+  -H 'Content-Type: application/json' -H "X-FleetGoa-Key: $FLEETGOA_API_KEY" \
+  -d '{"name":"Asha Naik","phone":"+91 98765 43210","car_slug":"bmw-7-series-black","event_date":"2027-02-14"}'
+```
+
 ## Decisions worth knowing
 
 - **Minimal install profile.** The standard profile has an install hook, so Drupal refuses to install it from
@@ -73,6 +102,11 @@ Changes to configuration go through the usual loop: change it in the admin, `dru
   catches the rest.
 - **Leads as a content entity, not webform submissions.** Enquiries have a status that staff change, reference a car,
   and are counted by the report, so a small entity with base fields is simpler than a general form builder.
+- **The booking site keeps its own database.** Bookings, prices and payments need the booking site's car IDs, so
+  Drupal owns the copy and the lead pipeline and the booking site owns everything that takes money. Matching on a slug
+  keeps the two loosely coupled, and either site works when the other is down.
+- **A small endpoint for leads, not JSON:API writes.** Turning on JSON:API writes would open every published resource
+  to writes. One endpoint with one shared key and the same validation as the form is easier to secure and to test.
 - **The car type lives in site configuration.** Tests build it with a small trait (`tests/src/Traits/CarTypeTrait.php`)
   so the module stays installable on its own.
 
