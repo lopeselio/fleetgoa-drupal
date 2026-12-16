@@ -1,0 +1,9 @@
+# Static analysis for the custom code: vendor/bin/phpstan
+# The Drupal and deprecation rules load through phpstan/extension-installer.
+parameters:
+  level: 6
+  paths:
+    - web/modules/custom
+    - web/themes/custom
+  drupal:
+    drupal_root: web
