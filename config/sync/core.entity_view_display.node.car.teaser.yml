@@ -9,7 +9,7 @@ dependencies:
     - field.field.node.car.field_occasions
     - field.field.node.car.field_photo
     - field.field.node.car.field_seats
-    - image.style.medium
+    - image.style.large
     - node.type.car
   module:
     - image
@@ -33,7 +33,7 @@ content:
     label: hidden
     settings:
       image_link: content
-      image_style: medium
+      image_style: large
       image_loading:
         attribute: lazy
     third_party_settings: {  }
