@@ -47,6 +47,13 @@ final class EnquiryMailHooks {
 
   /**
    * Implements hook_mail().
+   *
+   * @param string $key
+   *   The mail key.
+   * @param array<string, mixed> $message
+   *   The message being built.
+   * @param array{enquiry: \Drupal\fleetgoa\Entity\Enquiry} $params
+   *   The enquiry to describe.
    */
   #[Hook('mail')]
   public function mail(string $key, array &$message, array $params): void {

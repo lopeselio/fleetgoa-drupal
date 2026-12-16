@@ -63,6 +63,9 @@ final class HealthController implements ContainerInjectionInterface {
 
   /**
    * Checks that the database answers a trivial query.
+   *
+   * @return array{ok: bool, ms?: float, last_run_minutes_ago?: int|null}
+   *   Whether the check passed, with any figures worth showing.
    */
   private function checkDatabase(): array {
     $start = hrtime(TRUE);
@@ -77,6 +80,9 @@ final class HealthController implements ContainerInjectionInterface {
 
   /**
    * Checks how long ago cron last ran.
+   *
+   * @return array{ok: bool, ms?: float, last_run_minutes_ago?: int|null}
+   *   Whether the check passed, with any figures worth showing.
    */
   private function checkCron(): array {
     $last = (int) $this->state->get('system.cron_last', 0);
@@ -89,6 +95,9 @@ final class HealthController implements ContainerInjectionInterface {
 
   /**
    * Checks that the public files directory is writable.
+   *
+   * @return array{ok: bool, ms?: float, last_run_minutes_ago?: int|null}
+   *   Whether the check passed, with any figures worth showing.
    */
   private function checkFiles(): array {
     $path = $this->fileSystem->realpath('public://');

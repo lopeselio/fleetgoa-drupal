@@ -28,12 +28,33 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 )]
 final class EnquiryBlock extends BlockBase implements ContainerFactoryPluginInterface {
 
+  /**
+   * Constructs the block.
+   *
+   * @param array<string, mixed> $configuration
+   *   The block configuration.
+   * @param string $plugin_id
+   *   The plugin ID.
+   * @param mixed $plugin_definition
+   *   The plugin definition.
+   * @param \Drupal\Core\Form\FormBuilderInterface $formBuilder
+   *   The form builder.
+   */
   public function __construct(array $configuration, $plugin_id, $plugin_definition, protected readonly FormBuilderInterface $formBuilder) {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
   }
 
   /**
    * {@inheritdoc}
+   *
+   * @param \Symfony\Component\DependencyInjection\ContainerInterface $container
+   *   The service container.
+   * @param array<string, mixed> $configuration
+   *   The block configuration.
+   * @param string $plugin_id
+   *   The plugin ID.
+   * @param mixed $plugin_definition
+   *   The plugin definition.
    */
   public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition): static {
     return new static($configuration, $plugin_id, $plugin_definition, $container->get('form_builder'));
@@ -41,6 +62,9 @@ final class EnquiryBlock extends BlockBase implements ContainerFactoryPluginInte
 
   /**
    * {@inheritdoc}
+   *
+   * @return array<string, mixed>
+   *   The heading and form, or nothing off car pages.
    */
   public function build(): array {
     $car = $this->getContextValue('node');

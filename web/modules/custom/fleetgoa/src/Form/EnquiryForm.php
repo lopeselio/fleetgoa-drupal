@@ -45,6 +45,16 @@ final class EnquiryForm extends FormBase {
 
   /**
    * {@inheritdoc}
+   *
+   * @param array<string, mixed> $form
+   *   The form being built.
+   * @param \Drupal\Core\Form\FormStateInterface $form_state
+   *   The form state.
+   * @param \Drupal\node\NodeInterface|null $car
+   *   The car being asked about, if any.
+   *
+   * @return array<string, mixed>
+   *   The form.
    */
   public function buildForm(array $form, FormStateInterface $form_state, ?NodeInterface $car = NULL): array {
     $form_state->set('car', $car?->id());
@@ -96,6 +106,11 @@ final class EnquiryForm extends FormBase {
 
   /**
    * {@inheritdoc}
+   *
+   * @param array<string, mixed> $form
+   *   The form.
+   * @param \Drupal\Core\Form\FormStateInterface $form_state
+   *   The form state.
    */
   public function validateForm(array &$form, FormStateInterface $form_state): void {
     if (trim((string) $form_state->getValue('website')) !== '') {
@@ -125,6 +140,11 @@ final class EnquiryForm extends FormBase {
 
   /**
    * {@inheritdoc}
+   *
+   * @param array<string, mixed> $form
+   *   The form.
+   * @param \Drupal\Core\Form\FormStateInterface $form_state
+   *   The form state.
    */
   public function submitForm(array &$form, FormStateInterface $form_state): void {
     $this->flood->register(self::FLOOD_EVENT, self::FLOOD_WINDOW);

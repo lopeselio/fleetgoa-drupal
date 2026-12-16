@@ -9,6 +9,7 @@ use Drupal\Core\DependencyInjection\AutowireTrait;
 use Drupal\Core\DependencyInjection\ContainerInjectionInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Url;
 use Symfony\Component\HttpFoundation\RequestStack;
 
@@ -33,6 +34,9 @@ final class EnquiryReportController implements ContainerInjectionInterface {
 
   /**
    * Builds the report page for the chosen period.
+   *
+   * @return array<string, mixed>
+   *   A render array.
    */
   public function __invoke(): array {
     $days = (int) $this->requestStack->getCurrentRequest()?->query->get('days', 30);
@@ -62,8 +66,18 @@ final class EnquiryReportController implements ContainerInjectionInterface {
 
   /**
    * One table of enquiries grouped by a field, split by status.
+   *
+   * @param string $field
+   *   The enquiry field to group by: car or source.
+   * @param int $since
+   *   Only enquiries received at or after this Unix time.
+   * @param \Drupal\Core\StringTranslation\TranslatableMarkup $caption
+   *   The table caption.
+   *
+   * @return array<string, mixed>
+   *   A table render array.
    */
-  private function table(string $field, int $since, $caption): array {
+  private function table(string $field, int $since, TranslatableMarkup $caption): array {
     $storage = $this->entityTypeManager->getStorage('fleetgoa_enquiry');
     $rows = $storage->getAggregateQuery()
       ->accessCheck(TRUE)

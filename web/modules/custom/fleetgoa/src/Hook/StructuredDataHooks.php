@@ -22,6 +22,9 @@ final class StructuredDataHooks {
 
   /**
    * Implements hook_page_attachments().
+   *
+   * @param array<mixed> $attachments
+   *   The page attachments.
    */
   #[Hook('page_attachments')]
   public function pageAttachments(array &$attachments): void {

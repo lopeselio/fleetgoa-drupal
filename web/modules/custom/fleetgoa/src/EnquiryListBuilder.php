@@ -32,6 +32,9 @@ final class EnquiryListBuilder extends EntityListBuilder {
 
   /**
    * {@inheritdoc}
+   *
+   * @return array<int|string, int|string>
+   *   Enquiry IDs, newest first.
    */
   protected function getEntityIds(): array {
     $query = $this->getStorage()->getQuery()
@@ -43,6 +46,9 @@ final class EnquiryListBuilder extends EntityListBuilder {
 
   /**
    * {@inheritdoc}
+   *
+   * @return array<string, mixed>
+   *   The table header.
    */
   public function buildHeader(): array {
     return [
@@ -57,6 +63,9 @@ final class EnquiryListBuilder extends EntityListBuilder {
 
   /**
    * {@inheritdoc}
+   *
+   * @return array<string, mixed>
+   *   One table row.
    */
   public function buildRow(EntityInterface $entity): array {
     assert($entity instanceof Enquiry);
