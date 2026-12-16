@@ -1,0 +1,22 @@
+{#
+/**
+ * @file
+ * A car as a card in the fleet list. The whole card is one link (the title),
+ * stretched over the card, so screen readers hear the name once.
+ */
+#}
+{{ attach_library('fleetgoa_theme/car') }}
+<article{{ attributes.addClass('car-card') }}>
+  <div class="car-card__media">{{ content.field_photo }}</div>
+  <div class="car-card__body">
+    {{ title_prefix }}
+    <h2{{ title_attributes.addClass('car-card__title') }}><a href="{{ url }}" rel="bookmark">{{ label }}</a></h2>
+    {{ title_suffix }}
+    {% if node.field_daily_rate.value %}
+      <p class="car-card__price">{{ 'From'|t }} <strong>₹{{ node.field_daily_rate.value|number_format }}</strong> {{ 'a day'|t }}</p>
+    {% endif %}
+    {% if node.field_seats.value %}
+      <p class="car-card__meta">{{ '@count seats'|t({'@count': node.field_seats.value}) }}</p>
+    {% endif %}
+  </div>
+</article>

@@ -1,0 +1,31 @@
+{#
+/**
+ * @file
+ * A car's own page: the photo, the facts a family compares (rate and seats),
+ * what it is booked for, then the description. The enquiry form sits in the
+ * sidebar; on phones the "Ask about this car" link jumps straight to it.
+ */
+#}
+{{ attach_library('fleetgoa_theme/car') }}
+<article{{ attributes.addClass('car', 'car--full') }}>
+  {{ title_prefix }}
+  <h1{{ title_attributes.addClass('car__title') }}>{{ label }}</h1>
+  {{ title_suffix }}
+
+  <div class="car__media">{{ content.field_photo }}</div>
+
+  <dl class="car__facts">
+    {% if node.field_daily_rate.value %}
+      <div><dt>{{ 'From'|t }}</dt><dd><span class="car__price">₹{{ node.field_daily_rate.value|number_format }}</span> {{ 'a day'|t }}</dd></div>
+    {% endif %}
+    {% if node.field_seats.value %}
+      <div><dt>{{ 'Seats'|t }}</dt><dd>{{ node.field_seats.value }}</dd></div>
+    {% endif %}
+  </dl>
+
+  <p><a class="button car__cta" href="#enquire">{{ 'Ask about this car'|t }}</a></p>
+
+  {{ content.field_occasions }}
+  {{ content.field_description }}
+  {{ content|without('field_photo', 'field_daily_rate', 'field_seats', 'field_occasions', 'field_description', 'links') }}
+</article>

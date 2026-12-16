@@ -83,3 +83,8 @@ user:
   css:
     component:
       css/components/user.css: {}
+car:
+  version: VERSION
+  css:
+    component:
+      css/components/car.css: {}
