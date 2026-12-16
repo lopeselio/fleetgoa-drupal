@@ -945,6 +945,6 @@ $settings['file_private_path'] = $app_root_parent . '/private/files';
 $settings['trusted_host_patterns'] = array_filter(array_map('trim', explode(',', getenv('TRUSTED_HOSTS') ?: '^localhost$,^127\.0\.0\.1$')));
 
 // Local overrides (development services, debugging), never committed.
-if (file_exists($app_path . '/' . $site_path . '/settings.local.php')) {
-  include $app_path . '/' . $site_path . '/settings.local.php';
+if (file_exists($app_root . '/' . $site_path . '/settings.local.php')) {
+  include $app_root . '/' . $site_path . '/settings.local.php';
 }
