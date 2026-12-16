@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   Runs the FleetGoa tests with Drupal's test runner.
-    vendor/bin/phpunit --testsuite kernel
-    vendor/bin/phpunit --testsuite functional   (needs the site served at SIMPLETEST_BASE_URL)
+    vendor/bin/phpunit, with the testsuite option set to kernel or functional
+    (functional tests need the site served at SIMPLETEST_BASE_URL).
   Override the env values below with real environment variables in CI.
 -->
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -13,7 +13,7 @@
          failOnRisky="true"
          failOnWarning="true"
          cacheResult="false"
-         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/10.5/phpunit.xsd">
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.5/phpunit.xsd">
   <php>
     <ini name="error_reporting" value="32767"/>
     <ini name="memory_limit" value="-1"/>
