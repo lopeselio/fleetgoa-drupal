@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!-- Drupal coding standards for the custom code: vendor/bin/phpcs -->
+<ruleset name="FleetGoa">
+  <description>Drupal and DrupalPractice standards for FleetGoa's custom module and theme.</description>
+  <file>web/modules/custom</file>
+  <file>web/themes/custom</file>
+  <file>scripts</file>
+  <arg name="extensions" value="php,module,inc,install,theme,yml,twig"/>
+  <arg name="colors"/>
+  <arg value="sp"/>
+  <exclude-pattern>*/node_modules/*</exclude-pattern>
+  <config name="installed_paths" value="vendor/drupal/coder/coder_sniffer,vendor/sirbrillig/phpcs-variable-analysis,vendor/slevomat/coding-standard"/>
+  <rule ref="Drupal"/>
+  <rule ref="DrupalPractice"/>
+</ruleset>
