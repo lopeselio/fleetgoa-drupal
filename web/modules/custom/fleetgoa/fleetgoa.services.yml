@@ -4,3 +4,6 @@ services:
     arguments: ['fleetgoa']
   Drupal\fleetgoa\StructuredData:
     autowire: true
+  Drupal\fleetgoa\EventSubscriber\JsonApiAllowlist:
+    tags:
+      - { name: event_subscriber }
