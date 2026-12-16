@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.node.car.field_booking_slug
     - field.field.node.car.field_daily_rate
     - field.field.node.car.field_description
     - field.field.node.car.field_occasions
@@ -24,6 +25,14 @@ content:
     weight: 10
     region: content
     settings: {  }
+    third_party_settings: {  }
+  field_booking_slug:
+    type: string_textfield
+    weight: 20
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
   field_daily_rate:
     type: number

@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - core.entity_view_mode.node.teaser
+    - field.field.node.car.field_booking_slug
     - field.field.node.car.field_daily_rate
     - field.field.node.car.field_description
     - field.field.node.car.field_occasions
@@ -40,6 +41,7 @@ content:
     weight: -10
     region: content
 hidden:
+  field_booking_slug: true
   field_description: true
   field_occasions: true
   field_seats: true
