@@ -45,8 +45,8 @@ module:
   views_ui: 0
   pathauto: 1
   views: 10
-  standard: 1000
+  minimal: 1000
 theme:
   default_admin: 0
   fleetgoa_theme: 0
-profile: standard
+profile: minimal
