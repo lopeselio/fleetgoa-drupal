@@ -2,27 +2,46 @@
 
 /**
  * @file
- * Adds a demo fleet: drush php:script scripts/seed.php
+ * Adds a demo fleet: drush php:script scripts/seed.php.
  *
  * Safe to run again: cars that already exist (by title) are left alone.
  * Photos are drawn with GD so the repository carries no stock images.
  */
 
+use Drupal\Core\File\FileSystemInterface;
 use Drupal\node\Entity\Node;
 
 $fleet = [
-  ['Vintage Rolls-Royce Silver Wraith', 45000, 4, ['wedding', 'photoshoot'], [233, 226, 212], 'A 1950s classic in ivory, with a chauffeur in livery. The car most couples choose for the arrival.'],
-  ['Mercedes-Benz S-Class', 18000, 4, ['wedding', 'reception', 'airport'], [40, 44, 52], 'Quiet, air-conditioned and roomy in the back, for the couple or the families on the day.'],
-  ['BMW 7 Series', 16000, 4, ['wedding', 'reception'], [24, 46, 82], 'A long-wheelbase saloon in deep blue, dressed with flowers on request.'],
-  ['Jaguar XF', 12000, 4, ['reception', 'photoshoot'], [96, 16, 28], 'A dark red saloon that photographs well at sunset on the beach roads.'],
-  ['Heritage Ambassador', 6000, 4, ['wedding', 'photoshoot'], [245, 245, 240], 'The white Ambassador, restored, for couples who want something nostalgic.'],
-  ['Toyota Innova Crysta', 4500, 7, ['airport', 'reception'], [180, 182, 186], 'Seven seats for guests and family, between the venue, hotels and the airport.'],
+  [
+    'Vintage Rolls-Royce Silver Wraith', 45000, 4, ['wedding', 'photoshoot'], [233, 226, 212],
+    'A 1950s classic in ivory, with a chauffeur in livery. The car most couples choose for the arrival.',
+  ],
+  [
+    'Mercedes-Benz S-Class', 18000, 4, ['wedding', 'reception', 'airport'], [40, 44, 52],
+    'Quiet, air-conditioned and roomy in the back, for the couple or the families on the day.',
+  ],
+  [
+    'BMW 7 Series', 16000, 4, ['wedding', 'reception'], [24, 46, 82],
+    'A long-wheelbase saloon in deep blue, dressed with flowers on request.',
+  ],
+  [
+    'Jaguar XF', 12000, 4, ['reception', 'photoshoot'], [96, 16, 28],
+    'A dark red saloon that photographs well at sunset on the beach roads.',
+  ],
+  [
+    'Heritage Ambassador', 6000, 4, ['wedding', 'photoshoot'], [245, 245, 240],
+    'The white Ambassador, restored, for couples who want something nostalgic.',
+  ],
+  [
+    'Toyota Innova Crysta', 4500, 7, ['airport', 'reception'], [180, 182, 186],
+    'Seven seats for guests and family, between the venue, hotels and the airport.',
+  ],
 ];
 
 $storage = \Drupal::entityTypeManager()->getStorage('node');
 $fs = \Drupal::service('file.repository');
 $dir = 'public://cars';
-\Drupal::service('file_system')->prepareDirectory($dir, \Drupal\Core\File\FileSystemInterface::CREATE_DIRECTORY);
+\Drupal::service('file_system')->prepareDirectory($dir, FileSystemInterface::CREATE_DIRECTORY);
 
 foreach ($fleet as [$title, $rate, $seats, $occasions, $rgb, $about]) {
   if ($storage->loadByProperties(['type' => 'car', 'title' => $title])) {
