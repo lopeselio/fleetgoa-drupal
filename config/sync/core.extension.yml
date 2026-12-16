@@ -48,4 +48,5 @@ module:
   standard: 1000
 theme:
   default_admin: 0
+  fleetgoa_theme: 0
 profile: standard

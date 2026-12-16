@@ -1,0 +1,20 @@
+uuid: 69342782-fff7-484b-872e-36daea4197e6
+langcode: en
+status: true
+dependencies:
+  theme:
+    - fleetgoa_theme
+_core:
+  default_config_hash: kS_bn150yD1JkjLZ3KXzxiu_utZAeHo3lBg8JHFLv60
+id: fleetgoa_theme_local_actions
+theme: fleetgoa_theme
+region: content
+weight: -10
+provider: null
+plugin: local_actions_block
+settings:
+  id: local_actions_block
+  label: 'Primary admin actions'
+  label_display: '0'
+  provider: core
+visibility: {  }

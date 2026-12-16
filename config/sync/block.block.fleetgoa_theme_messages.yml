@@ -1,0 +1,22 @@
+uuid: ea5a218a-e218-4385-a40e-de9b78112910
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - fleetgoa_theme
+_core:
+  default_config_hash: '-8PL5mB7TwwrfyG9iaRNdXu5NdHT6M2jsbl4DFI3J0w'
+id: fleetgoa_theme_messages
+theme: fleetgoa_theme
+region: highlighted
+weight: 0
+provider: null
+plugin: system_messages_block
+settings:
+  id: system_messages_block
+  label: 'Status messages'
+  label_display: '0'
+  provider: system
+visibility: {  }

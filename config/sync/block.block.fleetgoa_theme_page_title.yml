@@ -1,0 +1,20 @@
+uuid: 83c66dc5-a6cf-4e56-bfe7-a47a08b8dcd0
+langcode: en
+status: true
+dependencies:
+  theme:
+    - fleetgoa_theme
+_core:
+  default_config_hash: CaTkocqIGci5JCxUVHC6mwT3he3MSfhVvucVivgebdI
+id: fleetgoa_theme_page_title
+theme: fleetgoa_theme
+region: header
+weight: -30
+provider: null
+plugin: page_title_block
+settings:
+  id: page_title_block
+  label: 'Page title'
+  label_display: '0'
+  provider: core
+visibility: {  }

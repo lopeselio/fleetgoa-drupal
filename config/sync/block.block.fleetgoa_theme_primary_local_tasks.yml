@@ -1,0 +1,22 @@
+uuid: 100a24ef-c36d-4e39-acad-ee191e467369
+langcode: en
+status: true
+dependencies:
+  theme:
+    - fleetgoa_theme
+_core:
+  default_config_hash: KxeVrufbNdEHyWTX59ecZS4IKqRyAZHDmElZrPbUMmo
+id: fleetgoa_theme_primary_local_tasks
+theme: fleetgoa_theme
+region: header
+weight: 0
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: 'Primary tabs'
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: false
+visibility: {  }
