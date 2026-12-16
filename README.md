@@ -69,7 +69,7 @@ Changes to configuration go through the usual loop: change it in the admin, `dru
 
 ## Working with the booking site
 
-The [Next.js booking site](https://wedding-alpha-sepia.vercel.app) can use this site headless, for car copy and leads.
+The Next.js booking site (private repository) can use this site headless, for car copy and leads.
 Each car has a **Booking site slug** field holding the slug of the same car there, which links the two.
 
 - **Car copy, read through JSON:API.** JSON:API is on and read-only, and limited to cars and their photo files and to
