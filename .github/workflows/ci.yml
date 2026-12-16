@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Coding standards and static analysis
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: gd, pdo_sqlite
+          coverage: none
+      - run: composer install --no-interaction --no-progress
+      - name: Drupal coding standards
+        run: vendor/bin/phpcs
+      - name: PHPStan (level 6)
+        run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+      - name: Security advisories
+        run: composer audit
+
+  tests:
+    name: Kernel and functional tests
+    runs-on: ubuntu-latest
+    env:
+      SIMPLETEST_BASE_URL: http://127.0.0.1:8080
+      SIMPLETEST_DB: sqlite://localhost/sites/simpletest/fleetgoa-test.sqlite
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: gd, pdo_sqlite
+          coverage: none
+      - run: composer install --no-interaction --no-progress
+      - run: mkdir -p web/sites/simpletest/browser_output
+      - name: Serve Drupal for the functional tests
+        run: php -S 127.0.0.1:8080 -t web web/.ht.router.php > /tmp/server.log 2>&1 &
+      - name: Kernel tests
+        run: vendor/bin/phpunit --testsuite kernel
+      - name: Functional tests
+        run: vendor/bin/phpunit --testsuite functional
+      - name: Server log on failure
+        if: failure()
+        run: cat /tmp/server.log
+
+  install:
+    name: Install from configuration
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: gd, pdo_sqlite
+          coverage: none
+      - run: scripts/setup.sh
+      - run: vendor/bin/drush php:script scripts/seed.php
+      - name: The exported configuration matches the installed site
+        run: vendor/bin/drush config:status --format=list | tee /tmp/diff && test ! -s /tmp/diff
+      - name: The site serves pages and reports healthy
+        run: |
+          php -S 127.0.0.1:8080 -t web web/.ht.router.php > /tmp/server.log 2>&1 &
+          sleep 2
+          vendor/bin/drush cron
+          curl -sf http://127.0.0.1:8080/ | grep -q 'car-card'
+          curl -sf http://127.0.0.1:8080/health | grep -q '"status":"ok"'
