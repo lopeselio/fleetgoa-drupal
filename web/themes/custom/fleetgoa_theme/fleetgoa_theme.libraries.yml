@@ -5,6 +5,8 @@ base:
   css:
     base:
       css/base/base.css: {}
+    layout:
+      css/layout/layout.css: {}
     component:
       css/components/action-links.css: {}
       css/components/breadcrumb.css: {}
