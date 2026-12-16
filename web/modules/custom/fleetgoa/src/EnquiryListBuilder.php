@@ -16,6 +16,9 @@ use Drupal\fleetgoa\Entity\Enquiry;
  */
 final class EnquiryListBuilder extends EntityListBuilder {
 
+  /**
+   * The date formatter.
+   */
   protected DateFormatterInterface $dateFormatter;
 
   /**

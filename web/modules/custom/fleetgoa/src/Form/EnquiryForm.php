@@ -14,7 +14,7 @@ use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
- * "Ask about this car": the form on every car page that becomes an Enquiry.
+ * The "Ask about this car" form on car pages; each sending is an Enquiry.
  *
  * Kept short on purpose (name, phone, date, optional message) because every
  * extra field loses enquiries on a phone.
@@ -139,7 +139,10 @@ final class EnquiryForm extends FormBase {
     ]);
     $enquiry->save();
 
-    $this->logger->info('Enquiry @id received for car @car.', ['@id' => $enquiry->id(), '@car' => $form_state->get('car') ?? 'none']);
+    $this->logger->info('Enquiry @id received for car @car.', [
+      '@id' => $enquiry->id(),
+      '@car' => $form_state->get('car') ?? 'none',
+    ]);
     $this->messenger()->addStatus($this->t('Thanks, @name. We have your enquiry and will be in touch shortly.', ['@name' => $enquiry->label()]));
   }
 

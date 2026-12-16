@@ -37,6 +37,9 @@ final class HealthController implements ContainerInjectionInterface {
     private readonly KillSwitch $pageCacheKillSwitch,
   ) {}
 
+  /**
+   * Reports whether the site can serve pages.
+   */
   public function __invoke(): JsonResponse {
     $this->pageCacheKillSwitch->trigger();
     $checks = [
@@ -58,6 +61,9 @@ final class HealthController implements ContainerInjectionInterface {
     return $response;
   }
 
+  /**
+   * Checks that the database answers a trivial query.
+   */
   private function checkDatabase(): array {
     $start = hrtime(TRUE);
     try {
@@ -69,6 +75,9 @@ final class HealthController implements ContainerInjectionInterface {
     }
   }
 
+  /**
+   * Checks how long ago cron last ran.
+   */
   private function checkCron(): array {
     $last = (int) $this->state->get('system.cron_last', 0);
     if ($last === 0) {
@@ -78,6 +87,9 @@ final class HealthController implements ContainerInjectionInterface {
     return ['ok' => $age <= self::CRON_STALE_AFTER, 'last_run_minutes_ago' => intdiv($age, 60)];
   }
 
+  /**
+   * Checks that the public files directory is writable.
+   */
   private function checkFiles(): array {
     $path = $this->fileSystem->realpath('public://');
     return ['ok' => $path !== FALSE && is_dir($path) && is_writable($path)];

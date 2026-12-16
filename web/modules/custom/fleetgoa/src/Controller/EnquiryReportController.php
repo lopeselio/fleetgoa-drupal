@@ -31,6 +31,9 @@ final class EnquiryReportController implements ContainerInjectionInterface {
     private readonly RequestStack $requestStack,
   ) {}
 
+  /**
+   * Builds the report page for the chosen period.
+   */
   public function __invoke(): array {
     $days = (int) $this->requestStack->getCurrentRequest()?->query->get('days', 30);
     $days = in_array($days, self::PERIODS, TRUE) ? $days : 30;
@@ -103,7 +106,13 @@ final class EnquiryReportController implements ContainerInjectionInterface {
     return [
       '#type' => 'table',
       '#caption' => $caption,
-      '#header' => [$field === 'car' ? $this->t('Car') : $this->t('Source'), $this->t('Enquiries'), $this->t('Contacted'), $this->t('Booked'), $this->t('Booking rate')],
+      '#header' => [
+        $field === 'car' ? $this->t('Car') : $this->t('Source'),
+        $this->t('Enquiries'),
+        $this->t('Contacted'),
+        $this->t('Booked'),
+        $this->t('Booking rate'),
+      ],
       '#rows' => array_column($out, 'data'),
       '#empty' => $this->t('No enquiries in this period.'),
     ];

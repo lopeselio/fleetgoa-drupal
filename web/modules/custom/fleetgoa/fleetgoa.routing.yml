@@ -4,6 +4,8 @@ fleetgoa.health:
     _controller: '\Drupal\fleetgoa\Controller\HealthController'
   methods: [GET]
   requirements:
+    # Public on purpose: uptime monitors call it without signing in, and it
+    # says only whether each check passed.
     _access: 'TRUE'
   options:
     no_cache: TRUE

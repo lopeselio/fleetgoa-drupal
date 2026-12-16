@@ -14,7 +14,7 @@ use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
- * Emails the owner as soon as an enquiry is saved, so leads aren't left waiting.
+ * Emails the owner as soon as an enquiry is saved, so no lead is left waiting.
  */
 final class EnquiryMailHooks {
 
