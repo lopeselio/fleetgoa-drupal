@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\fleetgoa;
 
 use Drupal\Core\File\FileUrlGeneratorInterface;
+use Drupal\file\FileInterface;
 use Drupal\node\NodeInterface;
 
 /**
@@ -37,7 +38,7 @@ final class StructuredData {
     }
 
     $photo = $car->get('field_photo')->entity;
-    if ($photo) {
+    if ($photo instanceof FileInterface) {
       $data['image'] = $this->fileUrlGenerator->generateAbsoluteString($photo->getFileUri());
     }
 
