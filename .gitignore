@@ -1,0 +1,30 @@
+# Installed by Composer
+/vendor/
+/web/core/
+/web/modules/contrib/
+/web/themes/contrib/
+/web/profiles/contrib/
+/web/libraries/
+/recipes/
+
+# Scaffold files written by drupal/core-composer-scaffold
+/web/*.php
+/web/.ht.router.php
+/web/.htaccess
+/web/.csslintrc
+/web/.eslintignore
+/web/.eslintrc.json
+/web/INSTALL.txt
+/web/README.md
+/web/example.gitignore
+/web/robots.txt
+/web/sites/*
+!/web/sites/default/
+/web/sites/default/*
+!/web/sites/default/settings.php
+
+# Local site data
+/private/
+/db/
+.phpunit.result.cache
+.DS_Store
