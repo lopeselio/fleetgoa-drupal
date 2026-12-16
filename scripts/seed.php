@@ -4,7 +4,8 @@
  * @file
  * Adds a demo fleet: drush php:script scripts/seed.php.
  *
- * Safe to run again: cars that already exist (by title) are left alone.
+ * Safe to run again: cars that already exist (by title) are left alone,
+ * apart from filling in a missing booking site slug.
  * Photos are drawn with GD so the repository carries no stock images.
  */
 
@@ -21,8 +22,8 @@ $fleet = [
     'Quiet, air-conditioned and roomy in the back, for the couple or the families on the day.',
   ],
   [
-    'BMW 7 Series', 16000, 4, ['wedding', 'reception'], [24, 46, 82],
-    'A long-wheelbase saloon in deep blue, dressed with flowers on request.',
+    'BMW 7 Series', 16000, 5, ['wedding', 'reception'], [22, 22, 26],
+    'A long-wheelbase saloon in black, dressed with flowers on request.',
   ],
   [
     'Jaguar XF', 12000, 4, ['reception', 'photoshoot'], [96, 16, 28],
@@ -38,14 +39,30 @@ $fleet = [
   ],
 ];
 
+// Cars that are also on the booking site's demo fleet, by their slug there
+// (its seed builds each slug from the car's name and colour).
+$booking_slugs = [
+  'Mercedes-Benz S-Class' => 'mercedes-benz-s-class-white',
+  'BMW 7 Series' => 'bmw-7-series-black',
+];
+
 $storage = \Drupal::entityTypeManager()->getStorage('node');
 $fs = \Drupal::service('file.repository');
 $dir = 'public://cars';
 \Drupal::service('file_system')->prepareDirectory($dir, FileSystemInterface::CREATE_DIRECTORY);
 
 foreach ($fleet as [$title, $rate, $seats, $occasions, $rgb, $about]) {
-  if ($storage->loadByProperties(['type' => 'car', 'title' => $title])) {
-    echo "exists: $title\n";
+  $slug = $booking_slugs[$title] ?? NULL;
+  $existing = $storage->loadByProperties(['type' => 'car', 'title' => $title]);
+  if ($existing) {
+    $car = reset($existing);
+    if ($slug && $car->get('field_booking_slug')->isEmpty()) {
+      $car->set('field_booking_slug', $slug)->save();
+      echo "linked: $title -> $slug\n";
+    }
+    else {
+      echo "exists: $title\n";
+    }
     continue;
   }
   $file = $fs->writeData(draw_car($rgb), "$dir/" . \Drupal::service('transliteration')->transliterate(strtolower(str_replace(' ', '-', $title))) . '.png');
@@ -58,6 +75,7 @@ foreach ($fleet as [$title, $rate, $seats, $occasions, $rgb, $about]) {
     'field_occasions' => $occasions,
     'field_description' => ['value' => "<p>$about</p>", 'format' => 'basic_html'],
     'field_photo' => ['target_id' => $file->id(), 'alt' => "Illustration of the $title"],
+    'field_booking_slug' => $slug,
   ])->save();
   echo "added: $title\n";
 }
