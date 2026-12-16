@@ -1,0 +1,23 @@
+uuid: fe5a0bda-6e76-4ba7-a752-753dfe48c435
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.car
+  module:
+    - node
+id: car
+label: Cars
+type: 'canonical_entities:node'
+pattern: '/cars/[node:title]'
+selection_criteria:
+  c137220d-ea2f-4a7a-b8c4-d9c602921b04:
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      car: car
+selection_logic: and
+weight: 0
+relationships: {  }
