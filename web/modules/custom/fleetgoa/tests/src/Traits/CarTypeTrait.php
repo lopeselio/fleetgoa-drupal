@@ -16,7 +16,7 @@ use Drupal\node\NodeInterface;
 trait CarTypeTrait {
 
   /**
-   * Creates and saves a published car, with overridable values.
+   * Creates the Car content type with the fields the module reads.
    */
   protected function createCarType(): void {
     NodeType::create(['type' => 'car', 'name' => 'Car'])->save();
@@ -34,6 +34,9 @@ trait CarTypeTrait {
 
   /**
    * Creates and saves a published car, with overridable values.
+   *
+   * @param array<string, mixed> $values
+   *   Field values that replace the defaults.
    */
   protected function createCar(array $values = []): NodeInterface {
     $car = Node::create($values + [

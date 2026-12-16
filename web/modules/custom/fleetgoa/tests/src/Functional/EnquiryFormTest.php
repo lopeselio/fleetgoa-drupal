@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\fleetgoa\Functional;
 
+use Drupal\fleetgoa\Entity\Enquiry;
 use Drupal\fleetgoa\Form\EnquiryForm;
 use Drupal\node\NodeInterface;
 use Drupal\Tests\BrowserTestBase;
@@ -48,15 +49,22 @@ final class EnquiryFormTest extends BrowserTestBase {
 
   /**
    * Loads every saved enquiry, skipping the static cache.
+   *
+   * @return \Drupal\fleetgoa\Entity\Enquiry[]
+   *   The enquiries, keyed by ID.
    */
   private function enquiries(): array {
-    $storage = $this->container->get('entity_type.manager')->getStorage('fleetgoa_enquiry');
-    $storage->resetCache();
-    return $storage->loadMultiple();
+    $this->container->get('entity_type.manager')->getStorage('fleetgoa_enquiry')->resetCache();
+    return Enquiry::loadMultiple();
   }
 
   /**
    * Opens the car page and submits the enquiry form.
+   *
+   * @param array<string, string> $edit
+   *   Form values that replace the defaults.
+   * @param array<string, string> $query
+   *   Query string for the car page, such as utm_source.
    */
   private function send(array $edit = [], array $query = []): void {
     $this->drupalGet($this->car->toUrl(), ['query' => $query]);

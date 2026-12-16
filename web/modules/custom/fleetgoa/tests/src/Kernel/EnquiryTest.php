@@ -6,6 +6,7 @@ namespace Drupal\Tests\fleetgoa\Kernel;
 
 use Drupal\Core\Test\AssertMailTrait;
 use Drupal\fleetgoa\Controller\EnquiryReportController;
+use Drupal\fleetgoa\Entity\Enquiry;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\Tests\fleetgoa\Traits\CarTypeTrait;
 use Drupal\Tests\user\Traits\UserCreationTrait;
@@ -45,9 +46,12 @@ final class EnquiryTest extends KernelTestBase {
 
   /**
    * Creates and saves an enquiry, with overridable values.
+   *
+   * @param array<string, mixed> $values
+   *   Field values that replace the defaults.
    */
-  private function enquiry(array $values = []) {
-    $enquiry = $this->container->get('entity_type.manager')->getStorage('fleetgoa_enquiry')->create($values + [
+  private function enquiry(array $values = []): Enquiry {
+    $enquiry = Enquiry::create($values + [
       'name' => 'Asha',
       'phone' => '+91 98765 43210',
     ]);
