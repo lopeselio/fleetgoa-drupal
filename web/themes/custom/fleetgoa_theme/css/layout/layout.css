@@ -12,7 +12,7 @@
 .site-header :focus-visible { outline-color: #f1d9a8; }
 
 .site-main { flex: 1; padding-top: var(--gap); padding-bottom: calc(var(--gap) * 2); }
-.site-main--with-sidebar { display: grid; gap: var(--gap); }
+.site-main--with-sidebar { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 60rem) {
   .site-main--with-sidebar { grid-template-columns: minmax(0, 1fr) 22rem; align-items: start; }
   .site-main__sidebar { position: sticky; top: 1rem; }
