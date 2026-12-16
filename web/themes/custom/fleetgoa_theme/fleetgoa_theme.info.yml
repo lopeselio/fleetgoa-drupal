@@ -1,0 +1,26 @@
+name: FleetGoa
+type: theme
+'base theme': false
+version: 1.0.0
+libraries:
+  - fleetgoa_theme/base
+  - fleetgoa_theme/messages
+  - core/normalize
+libraries-extend:
+  user/drupal.user:
+    - fleetgoa_theme/user
+  core/drupal.dropbutton:
+    - fleetgoa_theme/dropbutton
+  core/drupal.dialog:
+    - fleetgoa_theme/dialog
+  file/drupal.file:
+    - fleetgoa_theme/file
+  core/drupal.item-list:
+    - fleetgoa_theme/item-list
+  core/drupal.progress:
+    - fleetgoa_theme/progress
+  core/drupal.tablesort:
+    - fleetgoa_theme/drupal.tablesort
+description: 'Mobile-first, accessible theme for FleetGoa.'
+core_version_requirement: ^11
+generator: 'starterkit_theme:11.5.0'
