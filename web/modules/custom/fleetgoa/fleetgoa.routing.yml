@@ -17,3 +17,15 @@ fleetgoa.enquiry_report:
     _title: 'Enquiries and bookings'
   requirements:
     _permission: 'administer fleetgoa enquiries'
+
+fleetgoa.enquiry_api:
+  path: '/api/fleetgoa/enquiries'
+  defaults:
+    _controller: '\Drupal\fleetgoa\Controller\EnquiryApiController'
+  methods: [POST]
+  requirements:
+    # Open to any caller, because the controller checks the shared key in the
+    # X-FleetGoa-Key header itself and answers in JSON.
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
