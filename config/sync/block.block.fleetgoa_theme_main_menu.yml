@@ -1,0 +1,25 @@
+uuid: 685cf324-37fa-4e7a-9eff-7e966c40b727
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.main
+  module:
+    - system
+  theme:
+    - fleetgoa_theme
+id: fleetgoa_theme_main_menu
+theme: fleetgoa_theme
+region: primary_menu
+weight: 0
+provider: null
+plugin: 'system_menu_block:main'
+settings:
+  id: 'system_menu_block:main'
+  label: 'Main navigation'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 1
+  expand_all_items: false
+visibility: {  }
